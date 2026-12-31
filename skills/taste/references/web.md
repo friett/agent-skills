@@ -6,7 +6,7 @@ Portfolios, landing pages and product stories. Intended result: a calm, almost e
 
 | Element | Result |
 |---|---|
-| Colour | White page, black text, grey for secondary text. Colour only in images, logos and one small status signal. Dark version with the same calm |
+| Colour | White page, black text, grey for secondary text. Colour only in images and logos. Dark version with the same calm |
 | Titles | Large, narrow, elegant serif. Tight spacing, one to four words |
 | Text | Small, neutral sans serif. Short lines, two or three lines per block |
 | Alignment | Left edge shared by title, text and visual |
@@ -51,6 +51,8 @@ Portfolios, landing pages and product stories. Intended result: a calm, almost e
 ## Avoid
 
 - Coloured backgrounds, gradients, glows, decorative icons
+- Eyebrows: small labels above a title
+- Status signals such as `Live`, `New` or a pulsing dot
 - Grids of identical cards, several messages on one screen
 - Animation on every element, delayed access to content
 - Long introductions, repeated buttons, filler sections

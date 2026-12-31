@@ -14,9 +14,9 @@ Small apps for a few people, on the home screen, for one thumb. Intended result:
 
 | Element | Result |
 |---|---|
-| Column | About 440 px, 20 px side padding, 24 px between groups, safe areas |
-| Type | System sans serif. Page title 34 px bold, section 20 px bold, body 17 px, input at least 16 px |
-| Corners | Hero photo 24 px, tiles and rows 16 to 18 px, main action round |
+| Column | Full width with a comfortable side margin, limited on wide screens. More space between groups than within them. Safe areas respected |
+| Type | System sans serif in relative units (`rem`), so the text size of the phone counts. Three steps: large bold title, bold section, body |
+| Corners | Soft, larger on larger elements, main action round |
 | Light | Page `#f7f7f7`, surface `#ffffff`, text and action `#171717`, quiet text `#6b6b6b` |
 | Dark | Page `#121212`, surface `#212121`, text and action `#f3f3f3`, quiet text `#a1a1a1` |
 | More content | Soft fade at the edge, next item partly visible |
@@ -25,10 +25,10 @@ Small apps for a few people, on the home screen, for one thumb. Intended result:
 
 - **Header:** title on the left, up to three icon buttons on the right
 - **Bottom bar:** up to four destinations with one short word each, hidden on scroll down
-- **Lists:** rows of 44 px, few cards, ticked item in its place
+- **Lists:** compact rows, few cards, ticked item in its place
 - **New item:** empty row at the end of the list, within thumb reach, keyboard open for the next one
 - **Search and filters:** fixed at the top, chips for categories with content, same component on every screen
-- **Tablet, from 768 px:** same app, wider column, reference next to action
+- **Tablet:** same app, wider column, reference next to action
 
 ## Touch
 
@@ -37,7 +37,7 @@ Small apps for a few people, on the home screen, for one thumb. Intended result:
 - **Visible alternative** for every gesture, such as a button or a menu item
 - **Reversible:** `Undo` in the message after a delete, question before the loss of many items
 - **Confirmed choice:** short check, then the item in its new place with a brief highlight
-- **Smooth:** movement through `transform` and `opacity`, about 200 to 400 ms, reduced motion respected
+- **Smooth:** short movement through `transform` and `opacity`, reduced motion respected
 - **Keyboard** after a tap on a field, not on opening a sheet
 
 ## Words
@@ -49,6 +49,7 @@ Small apps for a few people, on the home screen, for one thumb. Intended result:
 
 ## Platform
 
+- **Fixed minimums:** touch targets of 44 px, input text of 16 px (smaller text makes iPhones zoom in)
 - **Home screen:** manifest with `display: standalone`, icons of 192 and 512 px, `apple-touch-icon` of 180 px
 - **Login on iPhone:** separate storage for the installed app, so a 6-digit code next to the link in the email
 - **Notifications on iPhone:** after installation, over HTTPS and after a tap
@@ -65,7 +66,7 @@ Small apps for a few people, on the home screen, for one thumb. Intended result:
 
 ## Final check
 
-- Every screen at 375 x 812 and 1180 x 820, light and dark, with long names
+- Every screen on a small phone, a large phone and a tablet, light and dark, with long names and larger system text
 - Main action within thumb reach
 - One more element removed
 - Test with copied data
