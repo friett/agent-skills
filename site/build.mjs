@@ -150,13 +150,13 @@ const row = (skill) => `      <li>
         <ul class="parts">${skill.parts.map((part) => `<li><a href="${skill.name}/#${part.id}"><div class="art">${read(`site/art/${part.id}.svg`).trim()}</div><h3>${part.name}</h3><p>${esc(part.about)}</p></a></li>`).join('')}</ul>` : ''}
       </li>`;
 write('index.html', render({
-  title: 'Slopless', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
+  title: 'Agent skills', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
   main: `
   <main>
     <div class="hero">
       <div>
-        <h1>Slopless</h1>
-        <p class="role">Agent skills for wording, design and interactive maps</p>
+        <h1>Agent skills</h1>
+        <p class="role">Wording, design and interactive maps</p>
         <ul class="agents" aria-label="Agents">${AGENTS.map(({ name, svg }) => `<li role="img" aria-label="${name}">${svg}</li>`).join('')}</ul>
       </div>
       <div>
@@ -173,6 +173,7 @@ ${skills.map(row).join('\n')}
         <h2>Installation</h2>
         <dl>
           <div><dt>Content</dt><dd>${skills.length} skills</dd></div>
+          <div><dt>Plugin</dt><dd><code>slopless</code></dd></div>
           <div><dt>Single skill</dt><dd><code>--skill taste</code></dd></div>
           <div><dt>License</dt><dd>MIT</dd></div>
         </dl>
@@ -205,7 +206,7 @@ for (const [index, skill] of skills.entries()) {
   write(`${name}/index.html`, render({
     title: name, description: esc(`Agent skill. ${skill.about}.`), url: `${SITE}${name}/`, base: '../', markdown: 'SKILL.md', class: 'page',
     main: `
-  <a class="back" href="../">Slopless</a>
+  <a class="back" href="../">Agent skills</a>
   <main>
     <div class="hero">
       <div>
@@ -248,7 +249,7 @@ ${name === 'interactive-maps' ? `\n${read('site/prompts.html')}` : ''}
 }
 
 // llmstxt.org: H1, summary, details, then lists of links
-const intro = `# Slopless
+const intro = `# Agent skills
 
 > ${about}.
 
