@@ -113,7 +113,7 @@ const install = (skill) => {
   return `<div class="card code lit box">
         <div class="chips" role="group" aria-label="Agent">
           ${chip('All agents', 'Shell', first, true)}
-          ${chip(agentSvg('Claude'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install friett@friett', false, 'Claude Code')}
+          ${chip(agentSvg('Claude'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install slopless@friett', false, 'Claude Code')}
           ${chip(agentSvg('ChatGPT'), 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false, 'Codex')}
           ${chip(agentSvg('Copilot'), 'Command palette: Chat: Install Plugin from Source', REPO, false, 'GitHub Copilot')}
         </div>
@@ -150,13 +150,13 @@ const row = (skill) => `      <li>
         <ul class="parts">${skill.parts.map((part) => `<li><a href="${skill.name}/#${part.id}"><div class="art">${read(`site/art/${part.id}.svg`).trim()}</div><h3>${part.name}</h3><p>${esc(part.about)}</p></a></li>`).join('')}</ul>` : ''}
       </li>`;
 write('index.html', render({
-  title: 'Agent skills', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
+  title: 'Slopless', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
   main: `
   <main>
     <div class="hero">
       <div>
-        <h1>Agent skills</h1>
-        <p class="role">Wording, design and interactive maps</p>
+        <h1>Slopless</h1>
+        <p class="role">Agent skills for wording, design and interactive maps</p>
         <ul class="agents" aria-label="Agents">${AGENTS.map(({ name, svg }) => `<li role="img" aria-label="${name}">${svg}</li>`).join('')}</ul>
       </div>
       <div>
@@ -205,7 +205,7 @@ for (const [index, skill] of skills.entries()) {
   write(`${name}/index.html`, render({
     title: name, description: esc(`Agent skill. ${skill.about}.`), url: `${SITE}${name}/`, base: '../', markdown: 'SKILL.md', class: 'page',
     main: `
-  <a class="back" href="../">Agent skills</a>
+  <a class="back" href="../">Slopless</a>
   <main>
     <div class="hero">
       <div>
@@ -248,14 +248,14 @@ ${name === 'interactive-maps' ? `\n${read('site/prompts.html')}` : ''}
 }
 
 // llmstxt.org: H1, summary, details, then lists of links
-const intro = `# Agent skills
+const intro = `# Slopless
 
 > ${about}.
 
 A skill is a folder with a \`SKILL.md\` file: instructions for one type of task. Two ways of use:
 
 - Direct: read the \`SKILL.md\` below that fits the task and follow it
-- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install friett@friett\`
+- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install slopless@friett\`
 
 \`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). \`taste\` is text only: read the references that fit the task.
 `;

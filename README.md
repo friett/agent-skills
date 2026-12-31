@@ -2,12 +2,12 @@
   <a href="https://friett.github.io/agent-skills/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset=".github/header-dark.svg">
-      <img src=".github/header-light.svg" alt="Agent skills" width="100%">
+      <img src=".github/header-light.svg" alt="Slopless" width="100%">
     </picture>
   </a>
 </p>
 
-<p align="center">Skills for wording, design and interactive maps</p>
+<p align="center">Agent skills for wording, design and interactive maps</p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude, ChatGPT, Cursor, Copilot, Gemini, OpenCode" height="26"></picture></p>
 
@@ -41,7 +41,7 @@ Update: `npx skills@latest update`
 
 ```text
 /plugin marketplace add friett/agent-skills
-/plugin install friett@friett
+/plugin install slopless@friett
 ```
 
 Automatic updates: `/plugin`, tab Marketplaces, `friett`, Enable auto-update

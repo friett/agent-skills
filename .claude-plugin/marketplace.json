@@ -2,10 +2,10 @@
   "name": "friett",
   "description": "Agent skills by Fried Schölvinck",
   "owner": { "name": "Fried Schölvinck", "url": "https://fried.scholvinck.me" },
-  "renames": { "fried": "friett" },
+  "renames": { "fried": "slopless", "friett": "slopless" },
   "plugins": [
     {
-      "name": "friett",
+      "name": "slopless",
       "source": "./",
       "description": "Agent skills for wording, design and interactive maps"
     }
