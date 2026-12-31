@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fern</title>
+<meta name="description" content="Watering schedule for house plants">
+<meta name="theme-color" content="#f7f7f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fern">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f7f7f7;
+  --surface: #ffffff;
+  --text: #171717;
+  --quiet: #6b6b6b;
+  --line: #e6e6e6;
+  --field: #8a8a8a;
+  --side: 1.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121212;
+    --surface: #212121;
+    --text: #f3f3f3;
+    --quiet: #a1a1a1;
+    --line: #353535;
+    --field: #858585;
+  }
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--page);
+  color: var(--text);
+  font: 1rem/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+body:has(dialog[open]) { overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+h1 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; }
+h2 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.quiet { color: var(--quiet); }
+.icon {
+  width: 1.375rem; height: 1.375rem; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.plant { display: block; width: 100%; height: 100%; }
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding:
+    calc(1.25rem + env(safe-area-inset-top))
+    max(var(--side), env(safe-area-inset-right))
+    calc(6rem + env(safe-area-inset-bottom))
+    max(var(--side), env(safe-area-inset-left));
+}
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+header p { margin-top: .25rem; }
+
+.round {
+  width: 2.75rem; height: 2.75rem; min-width: 44px; min-height: 44px;
+  flex: none; display: grid; place-items: center; border-radius: 50%;
+}
+header .round { background: var(--text); color: var(--page); }
+
+/* Plants for today */
+.today {
+  display: flex; gap: .75rem;
+  list-style: none;
+  margin: 1rem calc(var(--side) * -1) 0;
+  padding: .5rem var(--side);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side);
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+.today::-webkit-scrollbar { display: none; }
+.today.end { -webkit-mask-image: none; mask-image: none; }
+.card {
+  flex: 0 0 min(80%, 19rem);
+  display: flex; flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--surface);
+  border-radius: 1.75rem;
+  padding: 1rem;
+}
+.open { display: block; width: 100%; text-align: left; border-radius: 1rem; flex: 1; }
+.picture { display: block; height: clamp(11rem, 36vh, 18rem); margin-bottom: .75rem; }
+.open h2, .open .quiet { padding-inline: .25rem; }
+
+.action {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  width: 100%; min-height: 3.25rem; padding: .5rem 1rem;
+  border-radius: 1.625rem;
+  border: 1px solid var(--text);
+  background: var(--text); color: var(--surface);
+  font-weight: 600;
+  transition: transform .12s;
+}
+.action:active { transform: scale(.97); }
+.card .action { margin-top: 1rem; }
+.action[aria-pressed="true"] { background: transparent; color: var(--text); border-color: var(--line); }
+.pop .icon { animation: pop .3s ease-out; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+
+/* Later plants */
+section { margin-top: 2rem; }
+.rows { list-style: none; margin-top: .5rem; }
+.row {
+  display: flex; align-items: center; gap: .875rem;
+  width: 100%; min-height: 4.25rem; padding: .5rem 0;
+  text-align: left; border-radius: .75rem;
+}
+.rows li + li { border-top: 1px solid var(--line); }
+.thumb {
+  width: 3.25rem; height: 3.25rem; flex: none; padding: .25rem;
+  background: var(--surface); border-radius: .875rem;
+}
+.name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.name b { display: block; font-weight: 600; }
+.when { flex: none; max-width: 40%; text-align: right; }
+
+/* Sheets */
+dialog {
+  width: 100%; max-width: 32rem; max-height: 92dvh;
+  margin: auto auto 0; padding: 0; border: 0;
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--surface); color: var(--text);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+dialog[open] { animation: rise .25s ease-out; }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+@keyframes rise { from { transform: translateY(100%); } }
+.sheet { padding: 0 var(--side) calc(1.25rem + env(safe-area-inset-bottom)); }
+.grip { display: grid; place-items: center; height: 1.75rem; touch-action: none; cursor: grab; }
+.grip::before { content: ""; width: 2.25rem; height: .25rem; border-radius: 1rem; background: var(--line); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; touch-action: none; }
+.top .round { margin-right: -.625rem; }
+#details .picture { height: clamp(8rem, 26vh, 13rem); margin-block: .25rem .75rem; }
+dl { margin-bottom: 1.25rem; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .625rem 0; }
+dl div + div { border-top: 1px solid var(--line); }
+dt { color: var(--quiet); }
+dd { text-align: right; overflow-wrap: anywhere; }
+
+label, legend { display: block; font-weight: 600; padding: 0; }
+.field { margin-top: 1rem; border: 0; padding: 0; min-width: 0; }
+.field input:not([type="radio"]) {
+  width: 100%; min-height: 3rem; margin-top: .375rem; padding: .5rem .875rem;
+  font-size: max(16px, 1rem);
+  background: var(--page); border: 1px solid var(--field); border-radius: .875rem;
+}
+.types { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .375rem; }
+.types label {
+  position: relative; padding: .5rem .25rem; text-align: center;
+  font-weight: 400; line-height: 1.2;
+  border: 1px solid var(--line); border-radius: .875rem; cursor: pointer;
+}
+.types .plant { height: 3.5rem; margin-bottom: .25rem; }
+.types input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.types label:has(:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.types label:has(:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+form .action { margin-top: 1.5rem; }
+
+/* Message */
+.message {
+  position: fixed; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: .5rem;
+  width: max-content; max-width: calc(100% - 2rem);
+  padding: .25rem .5rem .25rem 1.25rem;
+  background: var(--text); color: var(--page);
+  border-radius: 1.75rem;
+}
+.message[hidden] { display: none; }
+.message span { overflow-wrap: anywhere; min-width: 0; }
+.message button { min-height: 44px; padding: 0 .75rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.message :focus-visible { outline-color: var(--page); outline-offset: -4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6.5 6.2 6.5 11a6.5 6.5 0 0 1-13 0c0-4.800 6.500-11 6.500-11z"/></symbol>
+</svg>
+
+<main>
+  <header>
+    <div>
+      <h1>Today</h1>
+      <p class="quiet" id="status" aria-live="polite"></p>
+    </div>
+    <button class="round" id="add" type="button" aria-label="Add plant">
+      <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+    </button>
+  </header>
+
+  <ul class="today" id="today" aria-label="Plants to water today"></ul>
+
+  <section id="later" aria-labelledby="later-title">
+    <h2 id="later-title">Coming up</h2>
+    <ul class="rows" id="rows"></ul>
+  </section>
+</main>
+
+<dialog id="details" aria-labelledby="details-title">
+  <div class="sheet">
+    <div class="grip"></div>
+    <div class="top">
+      <h2 id="details-title"></h2>
+      <button class="round" type="button" data-close aria-label="Close plant details">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div id="details-body"></div>
+  </div>
+</dialog>
+
+<dialog id="new" aria-labelledby="new-title">
+  <form class="sheet" id="form">
+    <div class="grip"></div>
+    <div class="top">
+      <h2 id="new-title">New plant</h2>
+      <button class="round" type="button" data-close aria-label="Close new plant">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <fieldset class="field">
+      <legend>Type</legend>
+      <div class="types" id="types"></div>
+    </fieldset>
+    <div class="field">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" required maxlength="60" autocomplete="off" enterkeyhint="next">
+    </div>
+    <div class="field">
+      <label for="f-every">Days between waterings</label>
+      <input id="f-every" name="every" type="number" inputmode="numeric" min="1" max="90" value="7" required>
+    </div>
+    <button class="action" type="submit">Save plant</button>
+  </form>
+</dialog>
+
+<div class="message" id="message" role="status" hidden>
+  <span></span>
+  <button type="button">Undo</button>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const escape = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* Plant drawings */
+const G = ['#2f6b46', '#438a5b', '#62a873', '#8cc391'];
+const leaf = (x, y, l, w, a, c, rib) =>
+  `<g transform="translate(${x} ${y}) rotate(${a})"><path fill="${c}" d="M0 0C${-w} ${-l * .2} ${-w} ${-l * .7} 0 ${-l}C${w} ${-l * .7} ${w} ${-l * .2} 0 0Z"/>${
+    rib ? `<path d="M0 0V${-l * .82}" stroke="${G[3]}" stroke-width="1.5" stroke-linecap="round"/>` : ''}</g>`;
+const line = (d, c = G[1], w = 3) =>
+  `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const pot = (c, rim) =>
+  `<path fill="${c}" d="M68 140h64l-7 43a8 8 0 0 1-8 7H83a8 8 0 0 1-8-7z"/><rect x="63" y="132" width="74" height="15" rx="5" fill="${rim}"/>`;
+
+function frond(cx, cy, ex, ey, c) {
+  let out = line(`M100 136Q${cx} ${cy} ${ex} ${ey}`, c, 2);
+  for (let i = 3; i <= 17; i++) {
+    const t = i / 17, u = 1 - t;
+    const x = u * u * 100 + 2 * u * t * cx + t * t * ex;
+    const y = u * u * 136 + 2 * u * t * cy + t * t * ey;
+    const dx = 2 * u * (cx - 100) + 2 * t * (ex - cx);
+    const dy = 2 * u * (cy - 136) + 2 * t * (ey - cy);
+    const a = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+    const l = 5 + 15 * Math.sin(Math.PI * (.2 + t * .75));
+    out += leaf(x, y, l, 4, a - 62, c) + leaf(x, y, l, 4, a + 62, c);
+  }
+  return out;
+}
+
+const types = {
+  fern: ['Fern', () =>
+    frond(62, 40, 22, 92, G[0]) + frond(138, 40, 178, 92, G[0]) +
+    frond(74, 40, 48, 38, G[1]) + frond(126, 40, 152, 38, G[1]) +
+    frond(58, 88, 24, 134, G[2]) + frond(142, 88, 176, 134, G[2]) +
+    frond(98, 70, 101, 16, G[2]) + pot('#c77b5c', '#d68d6e')],
+  snake: ['Snake plant', () =>
+    [[84, 112, 13, -15, 0], [116, 106, 13, 14, 0], [92, 128, 14, -5, 1], [108, 118, 14, 6, 1], [100, 92, 13, 1, 2]]
+      .map(([x, l, w, a, c]) => leaf(x, 140, l, w, a, G[3]) + leaf(x, 140, l - 6, w - 4, a, G[c])).join('') +
+    pot('#8f9aa3', '#a5afb7')],
+  pilea: ['Pilea', () =>
+    [[50, 96, 17, 0], [150, 92, 17, 0], [64, 60, 19, 1], [138, 54, 19, 1], [100, 34, 18, 0], [82, 92, 18, 2], [120, 88, 19, 2], [102, 66, 16, 3]]
+      .map(([x, y, r, c]) => line(`M100 136Q${(x + 100) / 2} ${y + 26} ${x} ${y}`, G[1], 2.5) +
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="${G[c]}"/><circle cx="${x}" cy="${y}" r="2" fill="#d5ecd2"/>`).join('') +
+    pot('#d9b45f', '#e5c479')],
+  rubber: ['Rubber plant', () =>
+    line('M100 136Q97 80 101 40', '#7a5a45', 4) +
+    leaf(100, 122, 58, 20, -68, G[0], 1) + leaf(100, 116, 58, 20, 64, G[1], 1) +
+    leaf(99, 92, 56, 20, -52, G[1], 1) + leaf(99, 86, 56, 20, 50, G[0], 1) +
+    leaf(100, 62, 48, 17, -32, G[0], 1) + leaf(100, 58, 48, 17, 34, G[1], 1) +
+    pot('#b9aea2', '#cbc1b6')],
+  pothos: ['Pothos', () =>
+    leaf(96, 136, 62, 24, -22, G[0], 1) + leaf(104, 136, 66, 24, 20, G[1], 1) +
+    leaf(88, 136, 54, 22, -58, G[1], 1) + leaf(112, 136, 54, 22, 56, G[0], 1) +
+    pot('#c77b5c', '#d68d6e') +
+    line('M76 134C44 126 44 150 42 178', G[1], 2.5) + line('M124 134C156 126 156 146 158 168', G[1], 2.5) +
+    leaf(54, 136, 30, 15, -110, G[2], 1) + leaf(45, 152, 30, 15, 130, G[1], 1) + leaf(42, 170, 28, 14, -160, G[2], 1) +
+    leaf(146, 136, 30, 15, 110, G[2], 1) + leaf(155, 150, 30, 15, -130, G[1], 1) + leaf(158, 164, 28, 14, 165, G[2], 1)],
+  aloe: ['Aloe', () =>
+    [[-66, 74, 0], [66, 74, 0], [-44, 92, 1], [44, 92, 1], [-22, 104, 2], [23, 102, 2], [0, 110, 1]]
+      .map(([a, l, c]) => leaf(100 + a / 6, 140, l, 11, a, G[c])).join('') +
+    pot('#8f9aa3', '#a5afb7')]
+};
+const draw = t => `<svg class="plant" viewBox="0 0 200 200" aria-hidden="true">${types[t][1]()}</svg>`;
+
+/* Dates as whole local days */
+const dayNumber = () => {
+  const d = new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
+};
+let now = dayNumber();
+const format = (day, options) =>
+  new Date(day * 864e5).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' });
+const dateLabel = day => {
+  const n = day - now;
+  if (n === 0) return 'Today';
+  if (n === 1) return 'Tomorrow';
+  if (n === -1) return 'Yesterday';
+  return n > 1 && n < 7 ? format(day, { weekday: 'long' }) : format(day, { day: 'numeric', month: 'long' });
+};
+const days = n => `${n} ${n === 1 ? 'day' : 'days'}`;
+
+/* Sample plants, replaced by saved plants when present */
+const sample = [
+  ['fern', 'Boston fern', 'Bathroom', 300, 4, 4],
+  ['pilea', 'Pilea', 'Kitchen', 150, 7, 8],
+  ['snake', 'Snake plant', 'Bedroom', 200, 14, 14],
+  ['pothos', 'Pothos', 'Living room', 250, 7, 6],
+  ['rubber', 'Rubber plant', 'Living room', 400, 9, 6],
+  ['aloe', 'Aloe', 'Study', 100, 21, 10]
+].map(([type, name, room, ml, every, ago], i) =>
+  ({ id: 'p' + i, type, name, room, ml, every, last: now - ago, prev: null }));
+
+const KEY = 'fern-plants';
+let plants = sample;
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(saved)) plants = saved;
+} catch {}
+const save = () => {
+  try { localStorage.setItem(KEY, JSON.stringify(plants)); return true; }
+  catch { return false; }
+};
+
+const due = p => p.last + p.every;
+const watered = p => p.last === now;
+const isToday = p => due(p) <= now || (watered(p) && p.prev !== null && p.prev + p.every <= now);
+const find = id => plants.find(p => p.id === id);
+const facts = p => [p.room, p.ml && `${p.ml} ml`].filter(Boolean).join(' · ');
+
+function water(p) {
+  if (watered(p)) { p.last = p.prev; p.prev = null; }
+  else { p.prev = p.last; p.last = now; }
+}
+
+const waterButton = (p, pop) => {
+  const done = watered(p);
+  return `<button type="button" class="action${pop ? ' pop' : ''}" data-water="${escape(p.id)}" aria-pressed="${done}"
+    aria-label="${done ? 'Watered' : 'Water'}: ${escape(p.name)}">${icon(done ? 'check' : 'drop')}${done ? 'Watered' : 'Water'}</button>`;
+};
+
+function render(changed) {
+  const today = plants.filter(isToday);
+  const later = plants.filter(p => !isToday(p)).sort((a, b) => due(a) - due(b));
+  const open = today.filter(p => !watered(p)).length;
+
+  $('status').textContent = `${format(now, { day: 'numeric', month: 'long' })} · ` +
+    (open ? `${open} ${open === 1 ? 'plant' : 'plants'} to water` : today.length ? 'All plants watered' : 'No plants to water');
+
+  $('today').hidden = !today.length;
+  $('today').style.display = today.length ? '' : 'none';
+  $('today').innerHTML = today.map(p => {
+    const late = watered(p) ? 0 : now - due(p);
+    const text = [facts(p), late > 0 && `${days(late)} late`].filter(Boolean).join(' · ');
+    return `<li class="card" id="card-${escape(p.id)}">
+      <button type="button" class="open" data-open="${escape(p.id)}">
+        <span class="picture">${draw(p.type)}</span>
+        <h2>${escape(p.name)}</h2>
+        <span class="quiet" style="display:block">${escape(text || `Every ${days(p.every)}`)}</span>
+      </button>
+      ${waterButton(p, p.id === changed)}
+    </li>`;
+  }).join('');
+
+  $('later').hidden = !later.length;
+  $('rows').innerHTML = later.map(p => `<li>
+    <button type="button" class="row" data-open="${escape(p.id)}">
+      <span class="thumb">${draw(p.type)}</span>
+      <span class="name"><b>${escape(p.name)}</b>${p.room ? `<span class="quiet">${escape(p.room)}</span>` : ''}</span>
+      <span class="when quiet">${dateLabel(due(p))}</span>
+    </button></li>`).join('');
+  fade();
+}
+
+function fade() {
+  const el = $('today');
+  el.classList.toggle('end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+}
+$('today').addEventListener('scroll', fade, { passive: true });
+addEventListener('resize', fade);
+
+/* Message with undo */
+let timer, undo;
+function message(text, action) {
+  clearTimeout(timer);
+  undo = action;
+  $('message').querySelector('span').textContent = text;
+  $('message').querySelector('button').hidden = !action;
+  $('message').hidden = false;
+  timer = setTimeout(() => $('message').hidden = true, 7000);
+}
+$('message').querySelector('button').addEventListener('click', () => {
+  $('message').hidden = true;
+  if (undo) undo();
+});
+
+/* Change shown first, restored if saving fails */
+function commit(change, id) {
+  const before = JSON.stringify(plants);
+  change();
+  render(id);
+  if (save()) return true;
+  plants = JSON.parse(before);
+  render();
+  message('Change not saved. Browser storage is unavailable or full.');
+  return false;
+}
+
+function showDetails(p) {
+  $('details-title').textContent = p.name;
+  const items = [
+    ['Next watering', due(p) < now ? `${days(now - due(p))} late` : dateLabel(due(p))],
+    ['Last watering', p.added && p.last === p.added ? 'Not recorded' : dateLabel(p.last)],
+    ['Interval', days(p.every)],
+    p.ml && ['Amount', `${p.ml} ml`],
+    p.room && ['Room', p.room]
+  ].filter(Boolean);
+  $('details-body').innerHTML = `<div class="picture">${draw(p.type)}</div>
+    <dl>${items.map(([k, v]) => `<div><dt>${k}</dt><dd>${escape(v)}</dd></div>`).join('')}</dl>
+    ${waterButton(p)}`;
+  $('details').showModal();
+}
+
+document.addEventListener('click', e => {
+  const opener = e.target.closest('[data-open]');
+  if (opener) return showDetails(find(opener.dataset.open));
+
+  const button = e.target.closest('[data-water]');
+  if (button) {
+    const p = find(button.dataset.water);
+    const early = !isToday(p);
+    const inSheet = $('details').contains(button);
+    if (inSheet) $('details').close();
+    const saved = commit(() => water(p), p.id);
+    if (!inSheet) document.querySelector(`#today [data-water="${CSS.escape(p.id)}"]`)?.focus({ preventScroll: true });
+    if (saved && early) {
+      const state = watered(p) ? 'watered' : 'watering removed';
+      message(`${p.name} ${state}`, () => commit(() => water(find(p.id))));
+    }
+    return;
+  }
+  if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+});
+
+/* New plant */
+$('types').innerHTML = Object.entries(types).map(([key, [label]], i) =>
+  `<label>${draw(key)}<input type="radio" name="type" value="${key}"${i ? '' : ' checked'}>${label}</label>`).join('');
+$('add').addEventListener('click', () => $('new').showModal());
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const data = new FormData(e.target);
+  const name = data.get('name').trim();
+  if (!name) { $('f-name').value = ''; $('f-name').reportValidity(); return; }
+  const every = Number(data.get('every'));
+  const id = 'p' + Date.now();
+  const last = now - every;
+  $('new').close();
+  if (commit(() => plants.push({ id, type: data.get('type'), name, every, last, prev: null, added: last }))) {
+    e.target.reset();
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    $('today').scrollTo({ left: $('today').scrollWidth, behavior: calm ? 'auto' : 'smooth' });
+  }
+});
+
+/* Sheets: tap outside or pull down to close */
+document.querySelectorAll('dialog').forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  let start = null, moved = 0;
+  d.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.grip, .top') || e.target.closest('button')) return;
+    start = e.clientY; moved = 0;
+    d.setPointerCapture(e.pointerId);
+  });
+  d.addEventListener('pointermove', e => {
+    if (start === null) return;
+    moved = Math.max(0, e.clientY - start);
+    d.style.transform = `translateY(${moved}px)`;
+  });
+  const end = e => {
+    if (start === null) return;
+    start = null;
+    d.style.transform = '';
+    if (e.type === 'pointerup' && moved > 90) d.close();
+  };
+  d.addEventListener('pointerup', end);
+  d.addEventListener('pointercancel', end);
+});
+
+/* New day while the app stays open */
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && dayNumber() !== now) { now = dayNumber(); render(); }
+});
+
+render();
+</script>
+</body>
+</html>

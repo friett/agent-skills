@@ -123,7 +123,7 @@ const install = (skill) => {
       </div>`;
 };
 
-// First answer of the model to site/compare/prompt.txt, with and without the skill
+// First answer of the model to the prompts in site/compare/, with and without the skill
 const COMPARED = 'Claude Opus 5.6, December 2026';
 const layout = read('site/layout.html');
 // New address per change: no old style with a new page

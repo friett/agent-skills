@@ -220,6 +220,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 /* Comparison: the line uncovers the version with the skill, from right to left */
 @property --x { syntax: "<percentage>"; inherits: true; initial-value: 20%; }
 .compare { margin: 22px 0 0; }
+.pairs { display: grid; grid-template-columns: minmax(0, 16fr) minmax(0, 5fr); gap: clamp(16px, 2.5vw, 32px); }
 .pair { aspect-ratio: 16 / 10; touch-action: pan-y; }
 .pair img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; user-select: none; }
 .pair .with img { clip-path: inset(0 0 0 var(--x)); }
@@ -229,4 +230,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
 .pair:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
 .compare figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 14px; }
 .compare .made { color: var(--grey); text-align: center; }
+.tall .pair { aspect-ratio: 1 / 2; }
+@media (max-width: 860px) { .pairs { grid-template-columns: minmax(0, 1fr); } .tall { width: min(100%, 390px); } }
 @media (max-width: 640px) { .pair { aspect-ratio: 390 / 640; } .compare figcaption { flex-wrap: wrap; } .compare .made { order: 3; flex-basis: 100%; text-align: left; } }

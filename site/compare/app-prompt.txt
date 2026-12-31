@@ -1,0 +1,1 @@
+Make the home screen of Fern, a mobile web app that tells you when to water your house plants. Answer with one complete HTML file, with the CSS inside it and no external files or images.

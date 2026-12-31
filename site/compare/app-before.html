@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7D46B">
+<title>Fern</title>
+<style>
+  :root {
+    color-scheme: light;
+    --wall: #F7D46B;
+    --ink: #15362B;
+    --soft: #4F675E;
+    --paper: #FBFCFA;
+    --line: #DCE4DF;
+    --water: #1D56C9;
+    --wood: #8A4B2D;
+    --leaf: #23734B;
+    --vein: #15543A;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.35;
+    padding-bottom: calc(100px + env(safe-area-inset-bottom));
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+  :focus-visible { outline: 3px solid var(--water); outline-offset: 2px; }
+  .in { max-width: 480px; margin: 0 auto; padding-inline: 20px; }
+
+  .wall { background: var(--wall); padding-top: calc(16px + env(safe-area-inset-top)); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; font-weight: 600; }
+  .brand { font-size: 20px; font-weight: 800; }
+  h1 {
+    margin-top: 24px;
+    min-height: 2.1em;
+    font-size: clamp(32px, 9.6vw, 42px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .shelf { display: flex; justify-content: center; align-items: flex-end; height: 224px; margin-top: 8px; }
+  .shelf svg { flex: 0 1 134px; min-width: 0; height: 216px; overflow: visible; }
+  .shelf svg.can { flex-basis: 150px; height: 130px; }
+  .plank { height: 14px; background: var(--wood); }
+
+  /* Plants: thirsty ones sag and fade, watered ones stand up */
+  .plant { --droop: 0deg; --fill: var(--leaf); --dark: var(--vein); }
+  .plant.dry { --droop: 27deg; --fill: #7F8136; --dark: #5F6127; }
+  .plant.tap { cursor: pointer; }
+  .stem {
+    transform-origin: 0 0;
+    transform: rotate(calc(var(--droop) * var(--s)));
+    transition: transform 1.3s cubic-bezier(.3, 1.5, .5, 1) .45s;
+  }
+  .f { fill: var(--fill); transition: fill 1.2s ease .45s; }
+  .v { fill: none; stroke: var(--dark); stroke-width: 1.8; stroke-linecap: round; transition: stroke 1.2s ease .45s; }
+  .drop { fill: var(--water); opacity: 0; }
+  .pour .drop { animation: fall .6s ease-in both; animation-delay: var(--t); }
+  @keyframes fall {
+    0% { opacity: 0; transform: translateY(0); }
+    20%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(125px); }
+  }
+
+  ul { list-style: none; padding: 0; }
+  .row { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .row > div { flex: 1; min-width: 0; }
+  h2 { font-size: 19px; font-weight: 700; line-height: 1.2; }
+  .row p { margin-top: 3px; font-size: 15px; color: var(--soft); }
+  .late { color: #A5341A; font-weight: 700; }
+  .btn {
+    flex: none; min-width: 106px; min-height: 48px; padding: 0 16px;
+    border-radius: 24px; background: var(--water); color: #fff;
+    font-size: 16px; font-weight: 700;
+    border: 2px solid var(--water);
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .btn[aria-pressed="true"] { background: transparent; color: var(--leaf); border-color: var(--line); }
+  .every { flex: none; font-size: 15px; font-weight: 600; color: var(--soft); }
+  .note { padding: 20px 0; font-size: 16px; color: var(--soft); text-wrap: pretty; }
+
+  .week {
+    position: fixed; inset: auto 0 0; background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+  }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; max-width: 480px; margin: 0 auto; padding: 0 8px; }
+  .day { display: grid; justify-items: center; min-height: 66px; padding: 7px 0 6px; border-radius: 14px; font-size: 13px; font-weight: 600; }
+  .day b { font-size: 19px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .day[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .dots { display: flex; gap: 3px; height: 7px; margin-top: 3px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--water); }
+  .day[aria-pressed="true"] .dots i { background: var(--wall); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="wall">
+    <div class="in">
+      <div class="top"><span class="brand">Fern</span><span id="date"></span></div>
+      <h1 id="head" aria-live="polite"></h1>
+      <div class="shelf" id="shelf" aria-hidden="true"></div>
+    </div>
+    <div class="plank"></div>
+  </section>
+  <section class="in" id="list" aria-label="Plants for this day"></section>
+</main>
+<nav class="week" aria-label="Choose a day"><div class="days" id="days"></div></nav>
+
+<script>
+  // day = days from today that the plant is due
+  const plants = [
+    { name: 'Boston fern', room: 'Bathroom', ml: 300, every: 4, day: 0, late: 1, kind: 'fern', pot: '#C65A35' },
+    { name: 'Monstera', room: 'Living room', ml: 500, every: 9, day: 0, kind: 'monstera', pot: '#F7F5EE' },
+    { name: 'Pilea', room: 'Desk', ml: 150, every: 7, day: 0, kind: 'pilea', pot: '#3E6FA8' },
+    { name: 'Rubber plant', room: 'Hallway', ml: 400, every: 10, day: 1, kind: 'rubber', pot: '#C65A35' },
+    { name: 'Peace lily', room: 'Bedroom', ml: 300, every: 6, day: 3, kind: 'lily', pot: '#3E6FA8' },
+    { name: 'Baby pilea', room: 'Kitchen', ml: 80, every: 7, day: 3, kind: 'pilea', pot: '#F7F5EE' },
+    { name: 'Snake plant', room: 'Bedroom', ml: 200, every: 21, day: 5, kind: 'snake', pot: '#C65A35' },
+    { name: 'Kitchen fern', room: 'Kitchen', ml: 250, every: 5, day: 6, kind: 'fern', pot: '#F7F5EE' }
+  ];
+
+  // Each stem is [angle, length]
+  const stems = {
+    fern: [[-48, 62], [48, 62], [-27, 82], [28, 80], [-9, 92], [11, 88]],
+    monstera: [[-38, 52], [37, 56], [-15, 82], [17, 74], [2, 42]],
+    pilea: [[-50, 46], [50, 45], [-30, 66], [31, 63], [-11, 82], [12, 78], [-18, 42], [19, 40]],
+    rubber: [[-36, 50], [36, 54], [-18, 76], [19, 80], [1, 92]],
+    lily: [[-42, 40], [42, 42], [-23, 58], [24, 56], [-7, 88], [8, 52]],
+    snake: [[-17, 86], [18, 78], [-7, 112], [8, 122], [1, 70]]
+  };
+
+  function leaf(kind, len, side, i) {
+    if (kind === 'fern') {
+      let out = '', path = 'M0 0';
+      for (let n = 1; n <= 12; n++) {
+        const t = n / 12, x = side * 20 * t * t, y = -len * t * (1 - .15 * t * t);
+        path += `L${x.toFixed(1)} ${y.toFixed(1)}`;
+        const w = 3 + 9 * Math.sin(Math.PI * (.2 + t * .75)), tilt = side * 25 * t;
+        out += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${tilt.toFixed(1)})">
+          <ellipse class="f" cx="${-w * .8}" cy="-1" rx="${w}" ry="2.7" transform="rotate(20)"/>
+          <ellipse class="f" cx="${w * .8}" cy="-1" rx="${w}" ry="2.7" transform="rotate(-20)"/></g>`;
+      }
+      return out + `<path class="v" d="${path}"/>`;
+    }
+    if (kind === 'snake')
+      return `<path class="f" d="M-6 0C-11 ${-len * .5} -7 ${-len * .8} 0 ${-len}C7 ${-len * .8} 11 ${-len * .5} 6 0Z"/>
+        <path class="v" d="M-5 ${-len * .3}l5 -4 5 4M-5 ${-len * .5}l5 -4 5 4M-3 ${-len * .7}l3 -3 3 3"/>`;
+    const stalk = `<path class="v" d="M0 0V${-len}"/>`;
+    const tip = s => stalk + `<g transform="translate(0 ${-len}) rotate(${side * 14})">${s}</g>`;
+    if (kind === 'monstera')
+      return tip(`<path class="f" d="M0 2C-8 9 -23 2 -23 -13L-13 -13 -22 -19C-21 -26 -18 -30 -15 -33L-8 -26 -10 -37C-6 -40 -3 -43 0 -48C3 -43 6 -40 10 -37L8 -26 15 -33C18 -30 21 -26 22 -19L13 -13 23 -13C23 2 8 9 0 2Z"/><path class="v" d="M0 2V-38"/>`);
+    if (kind === 'pilea')
+      return tip('<circle class="f" cy="-6" r="13"/><circle cy="-4" r="2" fill="#D8E8B8"/>');
+    if (kind === 'lily' && i === 4)
+      return tip('<path d="M0 2C-15 -8 -12 -24 0 -36C12 -24 15 -8 0 2Z" fill="#FFFDF4"/><path d="M0 -3V-19" stroke="#D99A1C" stroke-width="5" stroke-linecap="round"/>');
+    const w = kind === 'lily' ? 11 : 15;
+    return tip(`<path class="f" d="M0 2C${-w * 1.4} -10 ${-w} -34 0 -46C${w} -34 ${w * 1.4} -10 0 2Z"/><path class="v" d="M0 2V-36"/>`);
+  }
+
+  function draw(p) {
+    const sag = p.kind === 'snake' ? .35 : 1;
+    const body = stems[p.kind].map(([a, len], i) => {
+      const side = a < 0 ? -1 : 1;
+      return `<g transform="translate(${60 + a * .25} 154) rotate(${a})"><g class="stem" style="--s:${side * sag}">${leaf(p.kind, len, side, i)}</g></g>`;
+    }).join('');
+    const drops = [48, 62, 74, 55, 67].map((x, i) =>
+      `<path class="drop" style="--t:${i * .1}s" d="M${x} 14c-4 6-5 8-5 10a5 5 0 0 0 10 0c0-2-1-4-5-10Z"/>`).join('');
+    return `<svg class="plant" data-id="${plants.indexOf(p)}" viewBox="0 0 120 200" preserveAspectRatio="xMidYMax meet">
+      ${body}<path d="M33 158H87L80 200H40Z" fill="${p.pot}"/>
+      <path d="M35 168H85L84 173H36Z" fill="#15362B" opacity=".18"/>
+      <rect x="29" y="150" width="62" height="18" rx="3" fill="${p.pot}"/>${drops}</svg>`;
+  }
+
+  const can = `<svg class="can" viewBox="0 0 150 130" preserveAspectRatio="xMidYMax meet">
+    <path d="M94 62C132 50 138 112 92 112" fill="none" stroke="#1D56C9" stroke-width="9"/>
+    <path d="M48 108L14 54" stroke="#1D56C9" stroke-width="11"/>
+    <path d="M2 58L24 44" stroke="#1D56C9" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 50H96L102 130H38Z" fill="#1D56C9"/></svg>`;
+
+  const $ = id => document.getElementById(id);
+  const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
+  const now = new Date();
+  const dateOf = n => new Date(now.getFullYear(), now.getMonth(), now.getDate() + n);
+  const fmt = (n, o) => dateOf(n).toLocaleDateString('en-GB', o);
+  const label = n => n === 1 ? 'tomorrow' : 'on ' + fmt(n, { weekday: 'long' });
+  const due = n => plants.filter(p => p.day === n);
+  const count = n => `${words[n]} plant${n === 1 ? '' : 's'}`;
+  let day = 0;
+
+  $('date').textContent = fmt(0, { weekday: 'long', day: 'numeric', month: 'long' });
+
+  $('days').innerHTML = Array.from({ length: 7 }, (_, n) =>
+    `<button class="day" data-day="${n}"><span>${n ? fmt(n, { weekday: 'short' }) : 'Today'}</span><b>${dateOf(n).getDate()}</b><span class="dots"></span></button>`).join('');
+
+  function show(n) {
+    day = n;
+    const items = due(n);
+    $('shelf').innerHTML = items.length ? items.map(draw).join('') : can;
+    $('list').innerHTML = items.length ? '<ul>' + items.map(p => {
+      const id = plants.indexOf(p);
+      return `<li class="row"><div><h2>${p.name}</h2><p>${p.room}, ${p.ml} ml</p>${p.late ? `<p class="late" data-late="${id}">${p.late} day late</p>` : ''}</div>
+        ${n ? `<span class="every">Every ${p.every} days</span>` : `<button class="btn" data-id="${id}" aria-label="Water ${p.name}"></button>`}</li>`;
+    }).join('') + '</ul>' : '<p class="note">Every plant has enough water for this day. Leave the can on the shelf.</p>';
+    update();
+  }
+
+  function update() {
+    const left = due(0).filter(p => !p.done).length;
+    const total = due(day).length;
+    if (day) $('head').textContent = total ? `${count(total)} to water ${label(day)}` : `Nothing to water ${label(day)}`;
+    else if (left) $('head').textContent = `${count(left)} ${left === 1 ? 'needs' : 'need'} water today`;
+    else {
+      const next = [1, 2, 3, 4, 5, 6].find(n => due(n).length);
+      $('head').textContent = `All watered. Next one is ${label(next)}`;
+    }
+    document.querySelectorAll('.plant').forEach(s => {
+      const p = plants[s.dataset.id];
+      s.classList.toggle('dry', day === 0 && !p.done);
+      s.classList.toggle('tap', day === 0);
+    });
+    document.querySelectorAll('.btn').forEach(b => {
+      const done = !!plants[b.dataset.id].done;
+      b.setAttribute('aria-pressed', done);
+      b.textContent = done ? 'Watered' : 'Water';
+    });
+    document.querySelectorAll('[data-late]').forEach(e => e.hidden = !!plants[e.dataset.late].done);
+    document.querySelectorAll('.day').forEach(b => {
+      const n = +b.dataset.day, c = due(n).filter(p => !p.done).length;
+      b.setAttribute('aria-pressed', n === day);
+      b.setAttribute('aria-label', `${fmt(n, { weekday: 'long', day: 'numeric', month: 'long' })}, ${c} to water`);
+      b.querySelector('.dots').innerHTML = '<i></i>'.repeat(c);
+    });
+  }
+
+  // Tap once to water, tap again to undo
+  function water(id) {
+    const p = plants[id];
+    p.done = !p.done;
+    document.querySelector(`.plant[data-id="${id}"]`).classList.toggle('pour', p.done);
+    update();
+  }
+
+  $('days').addEventListener('click', e => {
+    const b = e.target.closest('.day');
+    if (b) { show(+b.dataset.day); scrollTo(0, 0); }
+  });
+  $('list').addEventListener('click', e => {
+    const b = e.target.closest('.btn');
+    if (b) water(b.dataset.id);
+  });
+  $('shelf').addEventListener('click', e => {
+    const s = e.target.closest('.plant');
+    if (s && day === 0) water(s.dataset.id);
+  });
+
+  show(0);
+</script>
+</body>
+</html>
