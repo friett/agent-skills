@@ -1,40 +1,45 @@
 # Messaging
 
-Slack, Teams, WhatsApp, email and comments. Intended result: a message from a colleague, not from a model.
+Slack, Teams, WhatsApp, email and comments. Intended result: a quick message from a colleague, typed by hand. Guidelines from real messages, so a direction and not a template.
 
-## Rules
+## Voice
 
-1. **Point first.** Request, answer or news in the first line.
-2. **One subject** per message. Longer than a phone screen: a document with a link.
-3. **Plain sentences** in the voice of the sender. Contractions and first person allowed.
-4. **Clear request:** person, action, date.
-5. **Bullets** only for three or more parallel items. No headings, no bold labels.
-6. **Same language** and formality as the thread.
+1. **Point first.** No greeting in channels and ongoing chats. First or rare direct message: `Hi [name]!` and the question in the same message.
+2. **Short.** One or two sentences, often about ten words. A separate thought in a new message.
+3. **Spoken language.** Dutch: `even`, `gewoon`, `eigenlijk`, `wel`, `enzo`, `oid`. Small imperfections stay.
+4. **Light punctuation.** No final full stop, lowercase start is fine, especially in channels. Question marks and commas as normal.
+5. **Language of the thread.** Dutch by default, English with international colleagues. English work terms stay English, such as `use case` and `handoff`.
+6. **Light opinions, clear preference.** `denk ik`, `lijkt me`, `misschien`, `is het een idee dat…`
+7. **Open about gaps.** `werk ik nog aan` or `niet zeker of dit klopt` is enough.
+8. **Warmth in words.** `top`, `thanks!`, `klinkt goed!`, `haha`. An emoji now and then.
 
-## Formats
+## Situations
 
-| Format | Form |
+| Situation | Form |
 |---|---|
-| Chat | One to four lines. Greeting optional, no sign-off. Details in the thread |
-| Email | Subject as topic. Short greeting, point, context, next step with date, name |
-| Status update | Done, next, blocked. One line each, no empty items |
-| Bad news | Fact, effect, next step. One apology at most |
+| Question | Direct, no preamble |
+| Shared work | What it is, why it is useful, then the link |
+| List of feedback or issues | Bullets, without headings or bold |
+| English | Slightly more complete and polite, still direct |
+| Email | Subject as topic, short greeting, point, next step with date, name |
+| Serious news | Brief and practical: sympathy first, then concrete help |
 
-## Avoid
+## Signs of AI
 
-- "I hope this finds you well", "just checking in", "happy to help", "let me know if you have any questions"
-- Praise or thanks as an opening, summary as an ending
-- Em dashes, groups of three for rhythm, "not just X but Y"
-- Emoji, unless common in the thread
+- Formal opening, such as `I hope this finds you well`
+- Summary of the message at the end
+- Closing offer, such as `Happy to…` or `Ik hoor graag jullie feedback`
+- Several links in a row, em dashes, perfect paragraphs
 
 ## Example
 
-| Incorrect | Correct |
+| Too polished | Better |
 |---|---|
-| Hi team! Just wanted to quickly reach out regarding the API migration, which is progressing really well! | API migration is live on staging. @Sam can you test the login before Thursday? |
+| Hi allemaal, ik heb een nieuwe versie van de app opgeleverd. Ik hoor graag jullie feedback. | nieuwe versie van de app staat live, veel beter leesbaar nu. kijk maar even of dit handig is: [link] |
+| Hi team! I wanted to reach out regarding the migration, which is progressing well. | migration is live on staging, can you test the login before Thursday? |
 
 ## Final check
 
-- Clear from the notification preview alone
 - Natural when read aloud
-- Draft only, no sending without approval
+- Nothing left to cut
+- Draft first, sent after approval
