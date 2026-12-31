@@ -45,6 +45,7 @@ Portfolios, landing pages and product stories. Intended result: a calm, almost e
 ## Overviews and developer sites
 
 - **Overview:** item, readable preview, link to the source
+- **Website with actions,** such as search, booking or ordering: same actions through an API and MCP, see [app.md](app.md)
 - **Agents:** `llms.txt`, short prompt to copy, one-click open in an assistant
 
 ## Avoid

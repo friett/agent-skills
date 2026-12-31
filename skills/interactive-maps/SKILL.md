@@ -1,6 +1,6 @@
 ---
 name: interactive-maps
-description: Interactive map of any system or structure as one self-contained HTML file, with linked views, zoom into details, record details, step-by-step flows and readable source code. Subjects with code, such as architecture, data model, API or codebase, and subjects without code, such as a use case, business process, organisation chart, infrastructure, customer journey or supply chain. Use for an interactive map, clickable overview, explorable diagram, org chart, process map or walkthrough. Not for geographic maps or static diagrams.
+description: Interactive map of any system or structure as one self-contained HTML file, with linked views, zoom into details, record details, step-by-step flows and readable source code. Subjects with code, such as architecture, data model, API or codebase, and subjects without code, such as a use case, business process, organisation chart, infrastructure, customer journey or supply chain. Use for an interactive map, clickable overview, explorable diagram, org chart, process map or walkthrough.
 ---
 
 # interactive-maps

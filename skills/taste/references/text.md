@@ -1,6 +1,6 @@
 # Text
 
-Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. Any language. Not for private messages, fiction or requested marketing copy.
+Model: reference documentation of a good developer tool. Precise, neutral, easy to scan. For messages to humans: [messaging.md](messaging.md).
 
 ## Rules
 
@@ -18,7 +18,15 @@ Only where a fragment loses meaning:
 - Steps: short imperatives, such as `Restart the server`
 - Warnings, conditions, legal and medical text: complete meaning over brevity
 - Cause or reasoning: one short factual sentence
-- Blogs and emails: short, plain sentences in the body, rules above for titles and lists
+- Blogs: short, plain sentences in the body, rules above for titles and lists
+
+Form of a full sentence:
+
+- One idea, 20 words at most in steps, 25 elsewhere
+- Active voice, simple tenses, named actor
+- Condition before command: `If the build fails, read the log`
+- `must` for a requirement, `can` for an option, no `should`
+- Relation in words (`because`, `but`), no semicolon
 
 Quotes, names and code: unchanged. Missing facts: a question or a marked gap, no invention.
 
@@ -28,12 +36,19 @@ Quotes, names and code: unchanged. Missing facts: a question or a marked gap, no
 |---|---|
 | Documentation | Purpose, requirements, steps, reference. Tables and code before text |
 | Blog | Factual opening: topic, scope, result. Then summary list, choices with reasons, costs, limits. Own experience as fact, no anecdote |
-| Email | Subject as topic. Request or news first, then context, then next step with date. One subject, friendly greeting |
 | Report, proposal | Conclusion first, then facts, options and open points |
 | Slides | Topic as title, one table, chart or diagram, or at most five list items. Explanation in the speaker notes |
 | Website, artifact | Name as title, category and function as subtitle. Sections such as Installation, Usage, Configuration, Reference |
 | UI text | Action on buttons (`Export`), object on labels (`API key`), cause and solution in errors |
 | Diagram | Component names on boxes, transferred object or protocol on lines |
+
+## Signs of AI writing
+
+- Inflated importance: `crucial`, `powerful`, `seamless`, `robust`
+- `Not just X, but Y`, decorative groups of three
+- Claims without a source: `studies show`
+- Asides and closings: `it is important to note`, `in conclusion`
+- Bold, headings or emoji as decoration
 
 ## Examples
 

@@ -7,9 +7,9 @@
   </a>
 </p>
 
-<p align="center">Skills for interactive maps, wording and design</p>
+<p align="center">Skills for wording, design and interactive maps</p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode" height="26"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude, ChatGPT, Cursor, GitHub Copilot, Gemini CLI, OpenCode" height="26"></picture></p>
 
 <p align="center">
   <a href="https://friett.github.io/agent-skills/">
@@ -22,8 +22,8 @@
 
 | Skill | Description | Source |
 |---|---|---|
+| [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for wording and design: text, messaging, websites, applications, mobile web apps, slides | [SKILL.md](skills/taste/SKILL.md) |
 | [interactive-maps](https://friett.github.io/agent-skills/interactive-maps/) | Interactive maps as a single HTML file, with or without source code: architecture, codebase, use case, process, organisation | [SKILL.md](skills/interactive-maps/SKILL.md) |
-| [taste](https://friett.github.io/agent-skills/taste/) | Minimal style for wording and design: text, websites, applications, slides | [SKILL.md](skills/taste/SKILL.md) |
 
 Text version for language models: [llms.txt](https://friett.github.io/agent-skills/llms.txt)
 
@@ -35,12 +35,16 @@ All agents:
 npx skills@latest add friett/agent-skills
 ```
 
+Update: `npx skills@latest update`
+
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/plugin-a-dark.svg"><img src=".github/plugin-a-light.svg" alt="Claude Code" height="22"></picture>
 
 ```text
 /plugin marketplace add friett/agent-skills
-/plugin install fried@friett
+/plugin install friett@friett
 ```
+
+Automatic updates: `/plugin`, tab Marketplaces, `friett`, Enable auto-update
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/plugin-b-dark.svg"><img src=".github/plugin-b-light.svg" alt="Codex" height="22"></picture>
 
@@ -60,7 +64,8 @@ Command `Chat: Install Plugin from Source`, source `https://github.com/friett/ag
 | `.claude-plugin/` | Plugin and marketplace manifests |
 | `plugin.json` | [Agent Plugins](https://agent-plugins.org) manifest |
 | `site/` | Website source |
-| `docs/` | Website build, GitHub Pages root |
+| `docs/` | Website build, local only |
+| `.github/workflows/` | Tests, website build and publication on every push to `main` |
 | `tests/` | Tests of validation and code references |
 | `.github/` | README images |
 

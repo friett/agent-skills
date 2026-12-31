@@ -1,22 +1,24 @@
 ---
 name: taste
-description: Minimal personal style for everything visible to a reader - websites, landing pages, portfolios, applications, dashboards, slides, documents, diagrams, artifacts, UI text, blogs and emails. Mostly black and white, formal terms instead of sentences, no sales language. Use when creating, rewriting or redesigning any of these, and for requests such as "my style", "minimal", "make it look clean", "docs style", "no sales talk" or "geen zinnen". Not for private messages, fiction or an existing brand style.
+description: Rules and guidelines for everything visible to a reader (text, visuals, design, writing, web). Apply when the user asks to deslop your AI output and when creating anything a human needs to see or read.
 ---
 
 # taste
 
-Minimal style for wording and design.
+Minimal style for wording and design. Guidelines as direction, with room for judgement: the reader and the task first.
 
 ## References
 
 | Work | Reference |
 |---|---|
-| Any text: documentation, blog, email, slides, UI text, labels | [references/text.md](references/text.md) |
+| Any text: documentation, blog, slides, UI text, labels | [references/text.md](references/text.md) |
+| Message to a person: Slack, Teams, email, comment | [references/messaging.md](references/messaging.md) |
 | Website with impact: portfolio, landing page, product story | [references/web.md](references/web.md) |
 | Application with daily use: business app, internal tool, dashboard | [references/app.md](references/app.md) |
+| Mobile web app: home screen, household, remote control, tracking | [references/mobile.md](references/mobile.md) |
 | Slides, documents, diagrams, posters | Look section below, plus `text.md` |
 
-Only the matching references. Website or application: plus `text.md`. Mixed product: public pages as website, the rest as application. Unclear goal: one question to the user.
+Only the matching references. Website, application or mobile web app: plus `text.md`. Message: `messaging.md`. Mixed product: public pages as website, the rest as application. Unclear goal: one question to the user.
 
 ## Principles
 
@@ -31,13 +33,26 @@ Only the matching references. Website or application: plus `text.md`. Mixed prod
 ## Look
 
 - **Colour:** one accent at most, with a meaning. Brand icons in their own colours
-- **Brands and tools:** current brand icon instead of the name, name only for screen readers
+- **Icons:** simple line icons from one set over emoji
+- **Brands, tools and AI models:** current logo instead of the name, name for screen readers. SVG sources: [Lobe Icons](https://lobehub.com/icons/skill.md) for AI, such as `https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg`, and [Simple Icons](https://simpleicons.org) for the rest
 - **Type:** large serif for titles, small sans serif for text. Three sizes at most. Applications: sans serif only
 - **Alignment:** one left edge, equal distances
 - **Shapes:** soft corners, thin lines, faint shadow or none
 - **Images:** real content over stock images. Simple line drawings for concepts
 - **Charts:** one message, direct labels, one highlighted value
 - **Own projects:** one shared look, links in both directions
+
+## Replies in sessions
+
+Replies of the agent to the user, during and after the work:
+
+- Short bullets, five at most, one line each
+- Result or answer first, then only what the user needs to decide or do
+- Common words, no jargon without a short definition
+- No report of steps, no repetition of the request, no closing offer
+- Details only on request
+- One question at a time
+- Errors, risks and permanent actions: complete, never shortened
 
 ## Final check
 

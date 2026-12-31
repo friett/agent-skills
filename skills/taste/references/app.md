@@ -37,6 +37,16 @@ Business apps, internal tools, admin panels and dashboards. Intended result: a q
 - **Loading:** outline of the content, no jumps
 - **Error:** cause, solution, input preserved
 
+## AI-native
+
+Default for a new application: usable by a person and by an agent.
+
+- **Headless core:** every action of a button as an API, the interface as one client of it
+- **MCP server:** same actions, data and permissions as the interface, no gaps
+- **Few tools, rich parameters:** one `read` with type, filter and fields, one `change` with a list of operations, over one tool per button
+- **Clear answers:** short results with IDs, errors with the solution
+- **Safety:** preview or confirmation for permanent and external actions, `Undo` where possible
+
 ## Phone
 
 - Bottom bar with the main sections
@@ -47,5 +57,6 @@ Business apps, internal tools, admin panels and dashboards. Intended result: a q
 
 - Main task possible without mouse
 - Main task possible on a phone
+- Main task possible for an agent through MCP
 - No dead ends, no unexplained icon
 - Nothing on the screen without use for the task

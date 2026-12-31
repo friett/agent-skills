@@ -1,4 +1,4 @@
-// Builds docs/ (GitHub Pages): overview, one page per skill, llms.txt, maps.
+// Builds docs/, published by .github/workflows/website.yml: overview, one page per skill, llms.txt, maps.
 //   npm install --prefix skills/interactive-maps/scripts && npm install --prefix site && node site/build.mjs
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -53,7 +53,7 @@ const agentIcon = (name) => readFileSync(resolve(HERE, `node_modules/@lobehub/ic
   .replace(/<title>.*?<\/title>/, '').replace(/<path d="M19.503 0H4.496[^>]*fill="#fff"><\/path>/, '').replace(/ (height|width|style)="[^"]*"/g, (all, _, at, svg) => (at < svg.indexOf('>') ? '' : all)).trim();
 // Icon only on the page, name for screen readers
 const AGENTS = [
-  ['Claude Code', 'claudecode-color'], ['Codex', 'codex-color'], ['Cursor', 'cursor'],
+  ['Claude', 'claude-color'], ['ChatGPT', 'openai'], ['Cursor', 'cursor'],
   ['GitHub Copilot', 'githubcopilot'], ['Gemini CLI', 'geminicli-color'], ['OpenCode', 'opencode'],
 ].map(([name, file]) => ({ name, svg: agentIcon(file) }));
 const agentSvg = (name) => AGENTS.find((entry) => entry.name === name).svg;
@@ -112,8 +112,8 @@ const install = (skill) => {
   return `<div class="card code lit box">
         <div class="chips" role="group" aria-label="Agent">
           ${chip('All agents', 'Shell', first, true)}
-          ${chip(agentSvg('Claude Code'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install fried@friett', false, 'Claude Code')}
-          ${chip(agentSvg('Codex'), 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false, 'Codex')}
+          ${chip(agentSvg('Claude'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install friett@friett', false, 'Claude Code')}
+          ${chip(agentSvg('ChatGPT'), 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false, 'Codex')}
           ${chip(agentSvg('GitHub Copilot'), 'Command palette: Chat: Install Plugin from Source', REPO, false, 'GitHub Copilot')}
         </div>
         <p class="type" id="type">Shell</p>
@@ -133,15 +133,13 @@ const render = (values) => layout.replace(/\{\{(\w+)\}\}/g, (_, key) => {
 
 const out = resolve(ROOT, 'docs');
 const write = (path, content) => { mkdirSync(dirname(resolve(out, path)), { recursive: true }); writeFileSync(resolve(out, path), content); };
-const preview = readFileSync(resolve(out, 'preview.png'));
 rmSync(out, { recursive: true, force: true });
-write('preview.png', preview);
 write('.nojekyll', '');
 write('maps.html', full);
 write('embed.html', embed);
-for (const file of ['icon.svg', 'style.css', 'site.js', 'fonts/instrument-serif.woff2', 'fonts/inter.woff2']) write(file, readFileSync(resolve(HERE, file)));
+for (const file of ['preview.png', 'icon.svg', 'style.css', 'site.js', 'fonts/instrument-serif.woff2', 'fonts/inter.woff2']) write(file, readFileSync(resolve(HERE, file)));
 
-const about = 'Open-source agent skills for interactive maps, wording and design';
+const about = 'Open-source agent skills for wording, design and interactive maps';
 const row = (skill) => `      <li>
         <a class="item" href="${skill.name}/">
           <div><h2>${skill.name}</h2><p>${esc(skill.about)}</p><p class="for">${skill.use.join(', ')}</p></div>
@@ -157,7 +155,7 @@ write('index.html', render({
     <div class="hero">
       <div>
         <h1>Agent skills</h1>
-        <p class="role">Interactive maps, wording and design</p>
+        <p class="role">Wording, design and interactive maps</p>
         <ul class="agents" aria-label="Agents">${AGENTS.map(({ name, svg }) => `<li role="img" aria-label="${name}">${svg}</li>`).join('')}</ul>
       </div>
       <div>
@@ -218,7 +216,6 @@ for (const [index, skill] of skills.entries()) {
     <div class="facts">
       <dl>
         <div><dt>Use</dt><dd>${skill.use.join(', ')}</dd></div>
-        <div><dt>Not for</dt><dd>${skill.not}</dd></div>
         ${skill.needs ? `<div><dt>Required</dt><dd>${skill.needs}</dd></div>\n        ` : ''}<div><dt>Files</dt><dd><a href="${REPO}/tree/main/skills/${name}">skills/${name}</a></dd></div>
       </dl>
       ${agent('Prompt for your agent', `Read ${SITE}${name}/SKILL.md and follow this skill. Then ask which task I have.`, 'SKILL.md', zip)}
@@ -257,11 +254,11 @@ const intro = `# Agent skills
 A skill is a folder with a \`SKILL.md\` file: instructions for one type of task. Two ways of use:
 
 - Direct: read the \`SKILL.md\` below that fits the task and follow it
-- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install fried@friett\`
+- Installed: \`npx skills@latest add friett/agent-skills\`, or one skill with \`--skill <name>\`. Plugin: \`/plugin marketplace add friett/agent-skills\`, then \`/plugin install friett@friett\`
 
 \`interactive-maps\` also needs its scripts: installation, or the [zip archive](${SITE}interactive-maps.zip). \`taste\` is text only: read the references that fit the task.
 `;
-const link = (skill) => `- [${skill.name}](${SITE}${skill.name}/SKILL.md): ${skill.about}. Use: ${skill.use.join(', ')}. Not for: ${skill.not}.`;
+const link = (skill) => `- [${skill.name}](${SITE}${skill.name}/SKILL.md): ${skill.about}. Use: ${skill.use.join(', ')}.`;
 const extra = skills.flatMap((skill) => skill.files.slice(1).map((file) => `- [${skill.name}: ${basename(file)}](${SITE}${skill.name}/${file})`));
 write('llms.txt', `${intro}
 ## Skills
@@ -290,4 +287,4 @@ const image = (path, icons) => {
   }
 };
 image('agents', AGENTS.map(({ svg }) => svg));
-for (const [path, name] of [['plugin-a', 'Claude Code'], ['plugin-b', 'Codex'], ['plugin-c', 'GitHub Copilot']]) image(path, [agentSvg(name)]);
+for (const [path, name] of [['plugin-a', 'Claude'], ['plugin-b', 'ChatGPT'], ['plugin-c', 'GitHub Copilot']]) image(path, [agentSvg(name)]);

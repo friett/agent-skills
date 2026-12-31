@@ -1,15 +1,15 @@
+- name: taste
+  about: Minimal style for wording and design
+  use: [Text, Messaging, Websites, Applications, Mobile web apps, Slides, Documents]
+  files: [SKILL.md, references/text.md, references/messaging.md, references/web.md, references/app.md, references/mobile.md]
+  parts:
+  - {id: text, name: Text, about: 'Documentation, blogs, UI text'}
+  - {id: messaging, name: Messaging, about: 'Slack, Teams, email'}
+  - {id: web, name: Websites, about: 'Portfolios, landing pages, product stories'}
+  - {id: app, name: Applications, about: 'Business apps, internal tools, dashboards'}
+  - {id: mobile, name: Mobile, about: 'Home-screen web apps'}
 - name: interactive-maps
   about: Interactive maps as a single HTML file, with or without source code
   use: [Architecture, Data model, Codebase, Use case, Process, Organisation]
-  not: Geographic maps, static diagrams
   files: [SKILL.md, references/map-format.md, references/code-generation.md, examples/web-shop.yaml, examples/organisation.yaml]
   needs: Node.js 20+
-- name: taste
-  about: Minimal style for wording and design
-  use: [Text, Websites, Applications, Slides, Documents]
-  not: Private messages, fiction, existing brand styles
-  files: [SKILL.md, references/text.md, references/web.md, references/app.md]
-  parts:
-  - {id: text, name: Text, about: 'Documentation, blogs, emails, UI text'}
-  - {id: web, name: Websites, about: 'Portfolios, landing pages, product stories'}
-  - {id: app, name: Applications, about: 'Business apps, internal tools, dashboards'}
