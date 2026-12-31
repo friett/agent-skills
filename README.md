@@ -9,7 +9,7 @@
 
 <p align="center">Skills for wording, design and interactive maps</p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude, ChatGPT, Cursor, GitHub Copilot, Gemini CLI, OpenCode" height="26"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/agents-dark.svg"><img src=".github/agents-light.svg" alt="Claude, ChatGPT, Cursor, Copilot, Gemini, OpenCode" height="26"></picture></p>
 
 <p align="center">
   <a href="https://friett.github.io/agent-skills/">

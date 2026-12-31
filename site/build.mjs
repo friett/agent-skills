@@ -54,9 +54,10 @@ const agentIcon = (name) => readFileSync(resolve(HERE, `node_modules/@lobehub/ic
 // Icon only on the page, name for screen readers
 const AGENTS = [
   ['Claude', 'claude-color'], ['ChatGPT', 'openai'], ['Cursor', 'cursor'],
-  ['GitHub Copilot', 'githubcopilot'], ['Gemini CLI', 'geminicli-color'], ['OpenCode', 'opencode'],
+  ['Copilot', 'copilot-color'], ['Gemini', 'gemini-color'], ['OpenCode', 'opencode'],
 ].map(([name, file]) => ({ name, svg: agentIcon(file) }));
-const agentSvg = (name) => AGENTS.find((entry) => entry.name === name).svg;
+// Second copy on the same page: own ids for the gradients
+const agentSvg = (name) => AGENTS.find((entry) => entry.name === name).svg.replaceAll('lobe-icons-', 'chip-');
 const ICON = {
   github: brand(siGithub), claude: agentIcon('claude-color'),
   copy: line('<rect width="13" height="13" x="8" y="8" rx="2.5"/><path d="M4.500 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.500"/>'),
@@ -114,7 +115,7 @@ const install = (skill) => {
           ${chip('All agents', 'Shell', first, true)}
           ${chip(agentSvg('Claude'), 'Agent prompt, all skills', '/plugin marketplace add friett/agent-skills&#10;/plugin install friett@friett', false, 'Claude Code')}
           ${chip(agentSvg('ChatGPT'), 'Shell, all skills', 'codex plugin marketplace add friett/agent-skills', false, 'Codex')}
-          ${chip(agentSvg('GitHub Copilot'), 'Command palette: Chat: Install Plugin from Source', REPO, false, 'GitHub Copilot')}
+          ${chip(agentSvg('Copilot'), 'Command palette: Chat: Install Plugin from Source', REPO, false, 'GitHub Copilot')}
         </div>
         <p class="type" id="type">Shell</p>
         <pre id="cmd">${first}</pre>
@@ -287,4 +288,4 @@ const image = (path, icons) => {
   }
 };
 image('agents', AGENTS.map(({ svg }) => svg));
-for (const [path, name] of [['plugin-a', 'Claude'], ['plugin-b', 'ChatGPT'], ['plugin-c', 'GitHub Copilot']]) image(path, [agentSvg(name)]);
+for (const [path, name] of [['plugin-a', 'Claude'], ['plugin-b', 'ChatGPT'], ['plugin-c', 'Copilot']]) image(path, [agentSvg(name)]);

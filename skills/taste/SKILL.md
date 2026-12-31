@@ -34,7 +34,7 @@ Only the matching references. Website, application or mobile web app: plus `text
 
 - **Colour:** one accent at most, with a meaning. Brand icons in their own colours
 - **Icons:** simple line icons from one set over emoji
-- **Brands, tools and AI models:** current logo instead of the name, name for screen readers. SVG sources: [Lobe Icons](https://lobehub.com/icons/skill.md) for AI, such as `https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg`, and [Simple Icons](https://simpleicons.org) for the rest
+- **Brands, tools and AI models:** current logo instead of the name, name for screen readers. Logo of the product or model, such as Claude, ChatGPT, Gemini or Copilot, over the logo of its coding tool. SVG sources: [Lobe Icons](https://lobehub.com/icons/skill.md) for AI, such as `https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg`, and [Simple Icons](https://simpleicons.org) for the rest
 - **Type:** large serif for titles, small sans serif for text. Three sizes at most. Applications: sans serif only
 - **Alignment:** one left edge, equal distances
 - **Shapes:** soft corners, thin lines, faint shadow or none
