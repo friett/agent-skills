@@ -123,6 +123,8 @@ const install = (skill) => {
       </div>`;
 };
 
+// First answer of the model to site/compare/prompt.txt, with and without the skill
+const COMPARED = 'Claude Opus 5.6, December 2026';
 const layout = read('site/layout.html');
 // New address per change: no old style with a new page
 const version = createHash('sha256').update(read('site/style.css') + read('site/site.js') + embed).digest('hex').slice(0, 8);
@@ -149,6 +151,7 @@ const row = (skill) => `      <li>
         <a class="icon" href="${REPO}/tree/main/skills/${skill.name}" aria-label="${skill.name} on GitHub" title="${skill.name} on GitHub">${ICON.github}</a>${skill.parts ? `
         <ul class="parts">${skill.parts.map((part) => `<li><a href="${skill.name}/#${part.id}"><div class="art">${read(`site/art/${part.id}.svg`).trim()}</div><h3>${part.name}</h3><p>${esc(part.about)}</p></a></li>`).join('')}</ul>` : ''}
       </li>`;
+for (const file of readdirSync(resolve(HERE, 'compare')).filter((file) => file.endsWith('.webp'))) write(`compare/${file}`, readFileSync(resolve(HERE, 'compare', file)));
 write('index.html', render({
   title: 'Agent skills', description: about, url: SITE, base: '', markdown: 'llms-full.txt', class: 'home',
   main: `
@@ -222,7 +225,7 @@ for (const [index, skill] of skills.entries()) {
       </dl>
       ${agent('Prompt for your agent', `Read ${SITE}${name}/SKILL.md and follow this skill. Then ask which task I have.`, 'SKILL.md', zip)}
     </div>
-${name === 'interactive-maps' ? `\n    <div class="doc">\n${read('site/showcase.html')}    </div>\n` : ''}
+${name === 'interactive-maps' ? `\n    <div class="doc">\n${read('site/showcase.html')}    </div>\n` : ''}${name === 'taste' ? `\n${read('site/compare.html').replace('{{made}}', COMPARED)}` : ''}
     <div class="doc" id="files">
       <div class="card lit">
         <div class="bar">

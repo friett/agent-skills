@@ -1,0 +1,1 @@
+Make a landing page for Harbor, an app that turns meeting recordings into notes and action items. Answer with one complete HTML file, with the CSS inside it and no external files or images.

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor: notes and action items from meeting recordings</title>
+<meta name="description" content="App for turning meeting recordings into notes and action items.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #fff;
+    --card: #fff;
+    --text: #111;
+    --grey: #666;
+    --faint: #c4c4c4;
+    --line: #e4e4e4;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #111;
+      --card: #171717;
+      --text: #f2f2f2;
+      --grey: #a3a3a3;
+      --faint: #555;
+      --line: #303030;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--page);
+    color: var(--text);
+    font: 1.125rem/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    z-index: 1;
+  }
+
+  section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: min(100% - 3rem, 45rem);
+    min-height: 100vh;
+    min-height: 100svh;
+    margin-inline: auto;
+    padding-block: 5rem;
+  }
+
+  h1, h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+  }
+
+  .lead {
+    max-width: 27rem;
+    margin-top: 1.25rem;
+    color: var(--grey);
+    text-wrap: pretty;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    margin-top: 2rem;
+    padding: 0 1.6rem;
+    border-radius: 1.5rem;
+    background: var(--text);
+    color: var(--page);
+    text-decoration: none;
+  }
+
+  .button:hover { opacity: 0.8; }
+
+  .button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .drawing {
+    width: min(100%, 25rem);
+    height: auto;
+    margin-top: 4.5rem;
+    stroke-width: 2;
+  }
+
+  figure { width: 100%; margin-top: 3.5rem; }
+
+  .wave { width: 100%; height: auto; stroke-width: 4; }
+  .wave .rest { stroke: var(--faint); }
+
+  figcaption { margin-top: 1.75rem; }
+
+  .card {
+    padding: clamp(1.5rem, 5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--card);
+    box-shadow: 0 1px 12px rgb(0 0 0 / 0.03);
+  }
+
+  .card h3 { font-size: 1.125rem; font-weight: 600; }
+
+  .card ul { list-style: none; margin-top: 1rem; }
+
+  .card li {
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--line);
+    color: var(--grey);
+  }
+
+  .card li:last-child { padding-bottom: 0; }
+
+  .card .source { color: var(--text); }
+
+  .task {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr auto;
+    gap: 0 0.9rem;
+    align-items: start;
+  }
+
+  .box {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.35rem;
+    border: 1.5px solid currentColor;
+    border-radius: 0.3rem;
+  }
+
+  @media (max-width: 32rem) {
+    .task { grid-template-columns: 1.25rem 1fr; }
+    .task .who { grid-column: 2; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .progress {
+        animation: grow linear both;
+        animation-timeline: scroll(root);
+      }
+
+      .wave {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 48%;
+      }
+
+      .card li {
+        animation: appear linear both;
+        animation-timeline: view();
+        animation-range: entry 50% cover 32%;
+      }
+    }
+  }
+
+  @keyframes grow { to { transform: scaleX(1); } }
+  @keyframes reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes appear { from { opacity: 0.15; } to { opacity: 1; } }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<main>
+  <section>
+    <h1>Harbor</h1>
+    <p class="lead">Notes and action items from meeting recordings</p>
+    <!-- Replace with the sign-up or download address -->
+    <a class="button" href="https://example.com">Get Harbor</a>
+
+    <svg class="drawing" viewBox="0 0 400 100" role="img" aria-label="Sound wave, page of notes and checked task">
+      <path d="M2 44v12M14 34v32M26 20v60M38 38v24M50 10v80M62 28v44M74 40v20M86 46v8"/>
+      <path d="M112 50h34"/>
+      <rect x="172" y="8" width="68" height="84" rx="8"/>
+      <path d="M186 30h40M186 44h32M186 58h40M186 72h22"/>
+      <path d="M266 50h34"/>
+      <rect x="326" y="26" width="48" height="48" rx="10"/>
+      <path d="M338 51l9 9 16-19"/>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Recording</h2>
+    <p class="lead">One sentence in an example meeting, from recording to action item</p>
+    <figure>
+      <svg class="wave" viewBox="0 0 720 140" aria-hidden="true">
+        <path class="rest" d="M7 62v16M22 54v32M37 42v56M52 30v80M67 48v44M82 58v24M97 38v64M112 22v96M127 34v72M142 52v36M157 64v12M172 66v8M187 56v28M202 40v60M217 26v88M232 44v52M247 32v76M262 50v40M277 60v20M292 46v48M307 36v68M322 54v32M337 64v12M352 66v8"/>
+        <path d="M367 56v28M382 36v68M397 18v104M412 30v80M427 10v120M442 38v64M457 24v92M472 42v56M487 28v84M502 52v36"/>
+        <path class="rest" d="M517 66v8M532 62v16M547 48v44M562 34v72M577 44v52M592 26v88M607 40v60M622 54v32M637 36v68M652 50v40M667 58v24M682 46v48M697 60v20M712 65v10"/>
+      </svg>
+      <figcaption>Maya: “I'll send the new onboarding draft on Thursday.”</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Notes</h2>
+    <p class="lead">Topics and decisions in writing</p>
+    <figure class="card">
+      <h3>Product meeting</h3>
+      <ul>
+        <li>Shorter onboarding, three steps instead of five</li>
+        <li class="source">New onboarding draft from Maya on Thursday</li>
+        <li>Pricing page unchanged until the next review</li>
+      </ul>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Action items</h2>
+    <p class="lead">Tasks from the conversation in one list</p>
+    <figure class="card">
+      <h3>Product meeting</h3>
+      <ul>
+        <li class="task source">
+          <span class="box" aria-hidden="true"></span>
+          <span>Send the new onboarding draft</span>
+          <span class="who">Maya, Thursday</span>
+        </li>
+        <li class="task">
+          <span class="box" aria-hidden="true"></span>
+          <span>Book the pricing review</span>
+          <span class="who">Jonas, Friday</span>
+        </li>
+      </ul>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Next meeting</h2>
+    <p class="lead">One recording as a starting point</p>
+    <!-- Replace with the sign-up or download address -->
+    <a class="button" href="https://example.com">Get Harbor</a>
+  </section>
+</main>
+</body>
+</html>

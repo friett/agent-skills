@@ -107,3 +107,22 @@ if (view) {
   themed.add(() => ready && tell({ type: "map-theme", theme: theme() }));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); if (!calm.matches) go(plays[0].dataset.go); } }, { threshold: .35 }).observe(view);
 }
+
+// Comparison: the line moves slowly while in view, until the visitor takes it
+$$("[data-compare]").forEach((box) => {
+  const range = box.querySelector("input");
+  const set = () => box.style.setProperty("--x", `${range.value}%`);
+  set();
+  if (calm.matches) { range.addEventListener("input", set); return; }
+  const easing = "cubic-bezier(.65,0,.35,1)";
+  const move = box.animate([
+    { "--x": "100%", offset: 0 }, { "--x": "100%", offset: .12, easing }, { "--x": "0%", offset: .42 },
+    { "--x": "0%", offset: .7, easing }, { "--x": "100%", offset: 1 },
+  ], { duration: 8000, iterations: Infinity });
+  move.pause();
+  const eye = new IntersectionObserver(([e]) => { if (e.isIntersecting) move.play(); else move.pause(); }, { threshold: .4 });
+  eye.observe(box);
+  const take = () => { eye.disconnect(); move.cancel(); set(); };
+  range.addEventListener("pointerdown", take, { once: true });
+  range.addEventListener("input", () => { take(); });
+});
